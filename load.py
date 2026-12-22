@@ -1,21 +1,11 @@
-
 from pathlib import Path
+import json
 
 import pymupdf
 
 
+# TXT Loader
 def load_txt(file_path: str | Path) -> list[dict[str, str]]:
-    """
-    Load a TXT file and return its text with source metadata.
-
-    Args:
-        file_path: Path to the TXT file.
-
-    Returns:
-        A list containing a dictionary with extracted text
-        and source filename.
-    """
-
     path = Path(file_path)
 
     if path.suffix.lower() != ".txt":
@@ -24,26 +14,13 @@ def load_txt(file_path: str | Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8") as file:
         content = file.read()
 
-    document = {
-        "text": content,
-        "source": path.name
-    }
+    document = {"text": content, "source": path.name}
 
     return [document]
 
 
+# Markdown Loader
 def load_md(file_path: str | Path) -> list[dict[str, str]]:
-    """
-    Load a Markdown file and return its text with source metadata.
-
-    Args:
-        file_path: Path to the Markdown file.
-
-    Returns:
-        A list containing a dictionary with extracted text
-        and source filename.
-    """
-
     path = Path(file_path)
 
     if path.suffix.lower() not in {".md", ".markdown"}:
@@ -52,26 +29,13 @@ def load_md(file_path: str | Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8") as file:
         content = file.read()
 
-    document = {
-        "text": content,
-        "source": path.name
-    }
+    document = {"text": content, "source": path.name}
 
     return [document]
 
 
+# PDF Loader
 def load_pdf(file_path: str | Path) -> list[dict[str, str | int]]:
-    """
-    Load a PDF and extract text from each non-empty page.
-
-    Args:
-        file_path: Path to the PDF file.
-
-    Returns:
-        A list of dictionaries containing page text,
-        source filename, and page number.
-    """
-
     path = Path(file_path)
 
     if path.suffix.lower() != ".pdf":
@@ -86,12 +50,48 @@ def load_pdf(file_path: str | Path) -> list[dict[str, str | int]]:
             if not content.strip():
                 continue
 
-            document = {
-                "text": content,
-                "source": path.name,
-                "page": page_number
-            }
+            document = {"text": content, "source": path.name, "page": page_number}
 
             documents.append(document)
 
     return documents
+
+
+# JSON Product Loader
+def load_products(file_path: str | Path) -> list[dict]:
+    path = Path(file_path)
+
+    if path.suffix.lower() != ".json":
+        raise ValueError("Only JSON files are supported")
+
+    with path.open("r", encoding="utf-8") as file:
+        products = json.load(file)
+
+    if not isinstance(products, list):
+        raise ValueError("Product JSON must contain a list")
+
+    required_fields = {
+        "product_id",
+        "name",
+        "category",
+        "brand",
+        "price_pkr",
+        "stock",
+        "description",
+        "specifications",
+    }
+
+    for index, product in enumerate(products):
+
+        if not isinstance(product, dict):
+            raise ValueError(f"Product at index {index} must be an object")
+
+        missing_fields = required_fields - product.keys()
+
+        if missing_fields:
+            raise ValueError(
+                f"Product at index {index} is missing fields: "
+                f"{sorted(missing_fields)}"
+            )
+
+    return products

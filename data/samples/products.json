@@ -1,0 +1,48 @@
+
+[
+  {
+    "product_id": "LAP-001",
+    "name": "TechMart ProBook 15",
+    "category": "Laptop",
+    "brand": "TechMart",
+    "price_pkr": 150000,
+    "stock": 10,
+    "description": "A professional laptop for programming, office work and multitasking.",
+    "specifications": {
+      "processor": "Intel Core i5",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "display": "15.6 inch"
+    }
+  },
+  {
+    "product_id": "LAP-002",
+    "name": "TechMart UltraBook 14",
+    "category": "Laptop",
+    "brand": "TechMart",
+    "price_pkr": 185000,
+    "stock": 5,
+    "description": "A lightweight laptop designed for students and professionals.",
+    "specifications": {
+      "processor": "Intel Core i7",
+      "ram": "16GB",
+      "storage": "1TB SSD",
+      "display": "14 inch"
+    }
+  },
+  {
+    "product_id": "PHONE-001",
+    "name": "TechMart Smart X",
+    "category": "Smartphone",
+    "brand": "TechMart",
+    "price_pkr": 85000,
+    "stock": 15,
+    "description": "A smartphone suitable for everyday use, photography and entertainment.",
+    "specifications": {
+      "ram": "8GB",
+      "storage": "256GB",
+      "battery": "5000mAh",
+      "display": "6.7 inch"
+    }
+  }
+]
