@@ -1,5 +1,7 @@
+
 from pathlib import Path
 import json
+import math
 
 import pymupdf
 
@@ -14,9 +16,10 @@ def load_txt(file_path: str | Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8") as file:
         content = file.read()
 
-    document = {"text": content, "source": path.name}
-
-    return [document]
+    return [{
+        "text": content,
+        "source": path.name
+    }]
 
 
 # Markdown Loader
@@ -29,9 +32,10 @@ def load_md(file_path: str | Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8") as file:
         content = file.read()
 
-    document = {"text": content, "source": path.name}
-
-    return [document]
+    return [{
+        "text": content,
+        "source": path.name
+    }]
 
 
 # PDF Loader
@@ -50,9 +54,11 @@ def load_pdf(file_path: str | Path) -> list[dict[str, str | int]]:
             if not content.strip():
                 continue
 
-            document = {"text": content, "source": path.name, "page": page_number}
-
-            documents.append(document)
+            documents.append({
+                "text": content,
+                "source": path.name,
+                "page": page_number
+            })
 
     return documents
 
@@ -78,20 +84,88 @@ def load_products(file_path: str | Path) -> list[dict]:
         "price_pkr",
         "stock",
         "description",
-        "specifications",
+        "specifications"
     }
+
+    seen_product_ids = set()
 
     for index, product in enumerate(products):
 
+        # Product must be an object
         if not isinstance(product, dict):
-            raise ValueError(f"Product at index {index} must be an object")
+            raise ValueError(
+                f"Product at index {index} must be an object"
+            )
 
+        # Required fields
         missing_fields = required_fields - product.keys()
 
         if missing_fields:
             raise ValueError(
                 f"Product at index {index} is missing fields: "
                 f"{sorted(missing_fields)}"
+            )
+
+        # Required text fields
+        text_fields = [
+            "product_id",
+            "name",
+            "category",
+            "brand",
+            "description"
+        ]
+
+        for field in text_fields:
+            value = product[field]
+
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(
+                    f"Product at index {index}: "
+                    f"{field} must be a non-empty string"
+                )
+
+        # Unique Product ID
+        product_id = product["product_id"].strip()
+
+        if product_id in seen_product_ids:
+            raise ValueError(
+                f"Duplicate product_id: {product_id}"
+            )
+
+        seen_product_ids.add(product_id)
+
+        # Price validation
+        price = product["price_pkr"]
+
+        if (
+            isinstance(price, bool)
+            or not isinstance(price, (int, float))
+            or not math.isfinite(price)
+            or price < 0
+        ):
+            raise ValueError(
+                f"Product at index {index}: "
+                "price_pkr must be a non-negative number"
+            )
+
+        # Stock validation
+        stock = product["stock"]
+
+        if (
+            isinstance(stock, bool)
+            or not isinstance(stock, int)
+            or stock < 0
+        ):
+            raise ValueError(
+                f"Product at index {index}: "
+                "stock must be a non-negative integer"
+            )
+
+        # Specifications validation
+        if not isinstance(product["specifications"], dict):
+            raise ValueError(
+                f"Product at index {index}: "
+                "specifications must be a dictionary"
             )
 
     return products
