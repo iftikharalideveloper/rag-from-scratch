@@ -1,3 +1,7 @@
+
+import re
+
+
 EXPANSIONS = {
     "programming": [
         "software development",
@@ -16,13 +20,31 @@ def rewrite_query(query: str) -> dict:
         raise ValueError("Query must be a non-empty string")
 
     original_query = query.strip()
-    rewritten_query = original_query.lower()
+    normalized_query = original_query.lower()
 
     expansion_terms = []
+    seen_terms = set()
 
     for keyword, terms in EXPANSIONS.items():
-        if keyword in rewritten_query:
-            expansion_terms.extend(terms)
+        pattern = rf"\b{re.escape(keyword)}\b"
+
+        if re.search(pattern, normalized_query):
+            for term in terms:
+                normalized_term = term.lower()
+
+                # Avoid terms already present in the query
+                if re.search(
+                    rf"\b{re.escape(normalized_term)}\b",
+                    normalized_query,
+                ):
+                    continue
+
+                # Avoid duplicate expansion terms
+                if normalized_term not in seen_terms:
+                    expansion_terms.append(normalized_term)
+                    seen_terms.add(normalized_term)
+
+    rewritten_query = normalized_query
 
     if expansion_terms:
         rewritten_query = (
