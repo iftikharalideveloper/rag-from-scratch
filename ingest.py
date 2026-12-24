@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 from chunk import chunk_text
@@ -37,9 +38,16 @@ def ingest_file(
 
         text = document["text"]
 
-        chunks = chunk_text(text=text, chunk_size=chunk_size, overlap=overlap)
+        chunks = chunk_text(
+            text=text,
+            chunk_size=chunk_size,
+            overlap=overlap,
+        )
 
-        for chunk_index, chunk in enumerate(chunks):
+        for chunk in chunks:
+
+            # Global index across the entire document
+            chunk_index = len(all_chunks)
 
             chunk_record = {
                 "chunk_id": f"{document_id}_chunk_{chunk_index:03d}",

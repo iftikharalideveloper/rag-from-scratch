@@ -118,6 +118,50 @@ def test_ingest_preserves_pdf_page_numbers(tmp_path):
     )
 
 
+# PDF: Global Chunk Index and Unique IDs Across Pages
+def test_ingest_generates_unique_chunk_ids_across_pdf_pages(tmp_path):
+    file_path = tmp_path / "multi_page_guide.pdf"
+
+    with pymupdf.open() as pdf:
+        page1 = pdf.new_page()
+        page1.insert_text(
+            (72, 72),
+            "A" * 60
+        )
+
+        page2 = pdf.new_page()
+        page2.insert_text(
+            (72, 72),
+            "B" * 60
+        )
+
+        pdf.save(file_path)
+
+    result = ingest_file(
+        file_path,
+        chunk_size=20,
+        overlap=0,
+        document_id="guide_002",
+        document_type="guide"
+    )
+
+    chunk_ids = [chunk["chunk_id"] for chunk in result]
+    chunk_indexes = [chunk["chunk_index"] for chunk in result]
+    pages = [chunk["page"] for chunk in result]
+
+    assert len(result) == 6
+    assert len(chunk_ids) == len(set(chunk_ids))
+
+    assert chunk_indexes == list(range(6))
+
+    assert pages == [1, 1, 1, 2, 2, 2]
+
+    assert chunk_ids == [
+        f"guide_002_chunk_{index:03d}"
+        for index in range(6)
+    ]
+
+
 # Unsupported File Format
 def test_ingest_rejects_unsupported_file_format(tmp_path):
     file_path = tmp_path / "document.docx"
