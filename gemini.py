@@ -1,3 +1,4 @@
+
 import os
 import json
 
@@ -18,7 +19,43 @@ def create_gemini_client(api_key: str | None = None):
     return genai.Client(api_key=api_key.strip())
 
 
-def generate_response(client, messages: list[dict]) -> RAGResponse:
+def extract_usage(response) -> dict:
+    """
+    Extract token usage from a Gemini Interactions API response.
+    Missing usage fields are represented as None.
+    """
+
+    usage = getattr(response, "usage", None)
+
+    if usage is None:
+        return {
+            "input_tokens": None,
+            "output_tokens": None,
+            "total_tokens": None,
+        }
+
+    def read_value(field):
+        if isinstance(usage, dict):
+            return usage.get(field)
+
+        return getattr(usage, field, None)
+
+    return {
+        "input_tokens": read_value("total_input_tokens"),
+        "output_tokens": read_value("total_output_tokens"),
+        "total_tokens": read_value("total_tokens"),
+    }
+
+
+def generate_response(
+    client,
+    messages: list[dict],
+    return_usage: bool = False,
+) -> RAGResponse | tuple[RAGResponse, dict]:
+
+    if not isinstance(return_usage, bool):
+        raise ValueError("return_usage must be a boolean")
+
     if not isinstance(messages, list) or not messages:
         raise ValueError("Messages must be a non-empty list")
 
@@ -43,6 +80,7 @@ def generate_response(client, messages: list[dict]) -> RAGResponse:
         raise ValueError("At least one user message is required")
 
     load_dotenv()
+
     model = os.getenv("GEMINI_MODEL")
 
     if not model or not model.strip():
@@ -68,6 +106,13 @@ def generate_response(client, messages: list[dict]) -> RAGResponse:
         raise ValueError("Gemini returned an empty response")
 
     try:
-        return RAGResponse.model_validate_json(output_text)
+        parsed_response = RAGResponse.model_validate_json(output_text)
     except (ValueError, json.JSONDecodeError) as exc:
         raise ValueError("Gemini returned an invalid RAG response") from exc
+
+    if not return_usage:
+        return parsed_response
+
+    usage = extract_usage(response)
+
+    return parsed_response, usage

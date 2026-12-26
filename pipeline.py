@@ -7,19 +7,23 @@ from retrieval.hybrid import reciprocal_rank_fusion
 from retrieval.filters import filter_documents
 from retrieval.reranker import rerank_documents
 from retrieval.query_rewriter import rewrite_query
+from retrieval.neighbors import (
+    build_corpus_lookup,
+    add_neighbor_context,
+    expand_context_documents,
+)
 
 from prompts import build_rag_messages
 from gemini import generate_response
 from validation import validate_citations
 
 
-def run_rag_pipeline(
+def retrieve_documents(
     query: str,
     documents: list[dict],
     vector_index: dict,
     embedding_model,
     reranker,
-    gemini_client,
     filters: dict | None = None,
     retrieval_top_k: int = 10,
     final_top_k: int = 5,
@@ -39,7 +43,9 @@ def run_rag_pipeline(
         and document["text"].strip()
         for document in documents
     ):
-        raise ValueError("Every document must contain non-empty text")
+        raise ValueError(
+            "Every document must contain non-empty text"
+        )
 
     # 3. Validate top_k values
     if (
@@ -189,21 +195,25 @@ def run_rag_pipeline(
 
         document_ids.add(chunk_id)
 
-    # 10. Rewrite query
+    # 10. Build corpus lookup for neighbor context
+    corpus_by_id, grouped = build_corpus_lookup(documents)
+
+    # 11. Rewrite query
     rewritten = rewrite_query(query)
     rewritten_query = rewritten["rewritten_query"]
 
-    # 11. Apply metadata filters
+    # 12. Apply metadata filters
     filtered_documents = filter_documents(
         documents,
         filters or {},
     )
 
     retrieved_documents = []
+    context_documents = []
 
     if filtered_documents:
 
-        # 12. Match filtered documents with vector positions
+        # 13. Match filtered documents with vector positions
         filtered_positions = []
 
         for document in filtered_documents:
@@ -218,7 +228,7 @@ def run_rag_pipeline(
                 vector_positions[chunk_id]
             )
 
-        # 13. Select matching vectors
+        # 14. Select matching vectors
         filtered_vectors = vector_array[filtered_positions]
 
         filtered_vector_index = {
@@ -226,12 +236,12 @@ def run_rag_pipeline(
             "vectors": filtered_vectors,
         }
 
-        # 14. Build BM25 index
+        # 15. Build BM25 index
         bm25_index = build_bm25_index(
             filtered_documents
         )
 
-        # 15. BM25 retrieval
+        # 16. BM25 retrieval
         bm25_results = search_bm25(
             bm25_index,
             filtered_documents,
@@ -239,7 +249,7 @@ def run_rag_pipeline(
             top_k=retrieval_top_k,
         )
 
-        # 16. Vector retrieval
+        # 17. Vector retrieval
         vector_results = search_vector(
             filtered_vector_index,
             rewritten_query,
@@ -247,41 +257,108 @@ def run_rag_pipeline(
             top_k=retrieval_top_k,
         )
 
-        # 17. Hybrid retrieval using RRF
+        # 18. Hybrid retrieval
         hybrid_results = reciprocal_rank_fusion(
             bm25_results,
             vector_results,
         )
 
-        # 18. CrossEncoder reranking
+        # 19. Limit candidates before neighbor expansion
+        candidates = hybrid_results[:retrieval_top_k]
+
+        # 20. Attach previous/current/next chunk context
+        expanded_candidates = add_neighbor_context(
+            candidates,
+            corpus_by_id,
+            grouped,
+        )
+
+        # 21. CrossEncoder reranking
         retrieved_documents = rerank_documents(
             query,
-            hybrid_results,
+            expanded_candidates,
             reranker,
             top_k=final_top_k,
         )
 
-    # 19. Build Gemini messages
-    messages = build_rag_messages(
-        query,
-        retrieved_documents,
-    )
-
-    # 20. Generate structured response
-    response = generate_response(
-        gemini_client,
-        messages,
-    )
-
-    # 21. Validate citations
-    response = validate_citations(
-        response,
-        retrieved_documents,
-    )
+        # 22. Expand selected candidates into original source chunks
+        context_documents = expand_context_documents(
+            retrieved_documents
+        )
 
     return {
         "query": query,
         "rewritten_query": rewritten_query,
         "retrieved_documents": retrieved_documents,
+        "context_documents": context_documents,
+    }
+
+
+def run_rag_pipeline(
+    query: str,
+    documents: list[dict],
+    vector_index: dict,
+    embedding_model,
+    reranker,
+    gemini_client,
+    filters: dict | None = None,
+    retrieval_top_k: int = 10,
+    final_top_k: int = 5,
+    include_usage: bool = False,
+) -> dict:
+
+    # 1. Validate usage option
+    if not isinstance(include_usage, bool):
+        raise ValueError("include_usage must be a boolean")
+
+    # 2. Retrieve relevant documents
+    retrieval_result = retrieve_documents(
+        query=query,
+        documents=documents,
+        vector_index=vector_index,
+        embedding_model=embedding_model,
+        reranker=reranker,
+        filters=filters,
+        retrieval_top_k=retrieval_top_k,
+        final_top_k=final_top_k,
+    )
+
+    context_documents = retrieval_result["context_documents"]
+
+    # 3. Build Gemini messages using original source chunks
+    messages = build_rag_messages(
+        query,
+        context_documents,
+    )
+
+    # 4. Generate structured response
+    usage = None
+
+    if include_usage:
+        response, usage = generate_response(
+            gemini_client,
+            messages,
+            return_usage=True,
+        )
+    else:
+        response = generate_response(
+            gemini_client,
+            messages,
+        )
+
+    # 5. Validate citations against actual context source IDs
+    response = validate_citations(
+        response,
+        context_documents,
+    )
+
+    # 6. Build final result
+    result = {
+        **retrieval_result,
         "response": response,
     }
+
+    if include_usage:
+        result["usage"] = usage
+
+    return result

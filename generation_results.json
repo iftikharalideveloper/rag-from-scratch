@@ -1,0 +1,412 @@
+[
+  {
+    "id": 1,
+    "question": "How long does delivery take in major cities?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "In major cities, standard delivery takes 2-4 business days (shipping_policy_chunk_000, techmart_customer_guide_chunk_003). Delivery timelines begin after order confirmation and exclude public holidays (shipping_policy_chunk_000, shipping_policy_chunk_001, techmart_customer_guide_chunk_003). These timelines are estimates and may change due to weather conditions, courier delays, or operational disruptions (shipping_policy_chunk_001, techmart_customer_guide_chunk_003).",
+    "citations": [
+      "shipping_policy_chunk_000",
+      "shipping_policy_chunk_001",
+      "techmart_customer_guide_chunk_003"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1668,
+      "output_tokens": 196,
+      "total_tokens": 2569
+    },
+    "error": null
+  },
+  {
+    "id": 2,
+    "question": "How much is standard shipping, and when is it free?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "Standard shipping costs PKR 250 per order [shipping_policy_chunk_001] (also listed as PKR 250 in [techmart_customer_guide_chunk_003]). Orders worth PKR 50,000 or more qualify for free standard shipping [shipping_policy_chunk_001, techmart_customer_guide_chunk_003]. Orders below PKR 50,000 are charged the standard shipping fee, and free shipping applies only to standard delivery [shipping_policy_chunk_001].",
+    "citations": [
+      "shipping_policy_chunk_001",
+      "techmart_customer_guide_chunk_003"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1779,
+      "output_tokens": 176,
+      "total_tokens": 2919
+    },
+    "error": null
+  },
+  {
+    "id": 3,
+    "question": "How long does TechMart take to process a confirmed order?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "Orders are normally processed within 1 business day after confirmation (shipping_policy_chunk_001, shipping_policy_chunk_002). Orders placed on public holidays or outside normal business operations may be processed on the next business day (shipping_policy_chunk_002).",
+    "citations": [
+      "shipping_policy_chunk_001",
+      "shipping_policy_chunk_002"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1878,
+      "output_tokens": 111,
+      "total_tokens": 2469
+    },
+    "error": null
+  },
+  {
+    "id": 4,
+    "question": "What should customers do if tracking information is unavailable after dispatch?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "If tracking information is unavailable after 24 hours from dispatch, customers should contact TechMart support. When contacting TechMart customer support for shipping-related questions, customers should provide their order ID.",
+    "citations": [
+      "shipping_policy_chunk_002",
+      "techmart_customer_guide_chunk_003",
+      "shipping_policy_chunk_004"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1606,
+      "output_tokens": 122,
+      "total_tokens": 2225
+    },
+    "error": null
+  },
+  {
+    "id": 5,
+    "question": "Within how many days after delivery must a customer request a return?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "A customer must request a product return within 7 calendar days after delivery by contacting TechMart support.",
+    "citations": [
+      "return_refund_policy_chunk_000",
+      "return_refund_policy_chunk_002",
+      "techmart_customer_guide_chunk_004"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1681,
+      "output_tokens": 88,
+      "total_tokens": 2293
+    },
+    "error": null
+  },
+  {
+    "id": 6,
+    "question": "What items must be included when returning a product?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "According to TechMart's Return and Refund Policy, returned products should include the original packaging, included accessories and cables, manuals and documentation, and the original invoice or proof of purchase (return_refund_policy_chunk_001; techmart_customer_guide_chunk_004). Additionally, a return request may be rejected if required accessories or essential components are missing, or if the customer cannot provide valid proof of purchase (return_refund_policy_chunk_001).",
+    "citations": [
+      "return_refund_policy_chunk_001",
+      "techmart_customer_guide_chunk_004"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1970,
+      "output_tokens": 157,
+      "total_tokens": 2779
+    },
+    "error": null
+  },
+  {
+    "id": 7,
+    "question": "How long does an approved refund normally take after inspection and approval?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "Approved refunds are normally processed within 5-7 business days after return inspection and approval (techmart_customer_guide_chunk_004, return_refund_policy_chunk_003). The time required for the funds to appear in your account may depend on the payment provider or bank (return_refund_policy_chunk_003).",
+    "citations": [
+      "techmart_customer_guide_chunk_004",
+      "return_refund_policy_chunk_003"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 2217,
+      "output_tokens": 138,
+      "total_tokens": 2775
+    },
+    "error": null
+  },
+  {
+    "id": 8,
+    "question": "How are Cash on Delivery refunds processed?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "Cash on Delivery (COD) refunds are processed through a verified bank transfer (return_refund_policy_chunk_003, return_refund_policy_chunk_004), and customers may need to provide bank details for eligible COD refunds (return_refund_policy_chunk_004). Refunds are issued after the returned product has been received and inspected (return_refund_policy_chunk_002). Approved refunds are normally processed within 5–7 business days after return inspection and approval, though the time for funds to appear in the customer's account may depend on the payment provider or bank (return_refund_policy_chunk_003). For COD orders with an approved cancellation before dispatch, the customer is not required to pay for the cancelled order (order_cancellation_policy_chunk_007).",
+    "citations": [
+      "return_refund_policy_chunk_002",
+      "return_refund_policy_chunk_003",
+      "return_refund_policy_chunk_004",
+      "order_cancellation_policy_chunk_007"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1815,
+      "output_tokens": 255,
+      "total_tokens": 2698
+    },
+    "error": null
+  },
+  {
+    "id": 9,
+    "question": "What is the warranty duration for eligible TechMart laptops and smartphones?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "Eligible TechMart laptops and smartphones come with a limited 12-month warranty that begins on the product delivery date.",
+    "citations": [
+      "warranty_policy_chunk_000",
+      "techmart_customer_guide_chunk_004"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1487,
+      "output_tokens": 81,
+      "total_tokens": 1568
+    },
+    "error": null
+  },
+  {
+    "id": 10,
+    "question": "Which types of defects are covered by the TechMart warranty?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "According to the TechMart Warranty Policy, warranty coverage applies only to manufacturing defects and hardware failures that occur during normal usage (warranty_policy_chunk_000). Specifically, the warranty may cover: manufacturing defects, internal hardware failures not caused by misuse (warranty_policy_chunk_000), battery defects covered by the manufacturer's warranty terms, and display or component failures caused by manufacturing defects (warranty_policy_chunk_001). All warranty claims are subject to technical inspection (warranty_policy_chunk_001).",
+    "citations": [
+      "warranty_policy_chunk_000",
+      "warranty_policy_chunk_001"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1440,
+      "output_tokens": 178,
+      "total_tokens": 2140
+    },
+    "error": null
+  },
+  {
+    "id": 11,
+    "question": "How long does warranty inspection normally take?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "Warranty inspection normally takes 3-5 business days after the product reaches the authorized service facility. Please note that this timeframe does not guarantee completion of the repair within 3-5 business days, as repair or replacement time may vary depending on the nature of the problem and the availability of parts or replacement stock.",
+    "citations": [
+      "warranty_policy_chunk_003",
+      "warranty_policy_chunk_004",
+      "techmart_customer_guide_chunk_005",
+      "techmart_customer_guide_chunk_006"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1886,
+      "output_tokens": 142,
+      "total_tokens": 2665
+    },
+    "error": null
+  },
+  {
+    "id": 12,
+    "question": "Which payment methods does TechMart accept?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "TechMart accepts Cash on Delivery (COD), debit cards, credit cards, bank transfers, and supported mobile wallet payments (payment_policy_chunk_000, techmart_customer_guide_chunk_006). Available payment methods may vary depending on the customer's location and checkout eligibility (payment_policy_chunk_000).",
+    "citations": [
+      "payment_policy_chunk_000",
+      "techmart_customer_guide_chunk_006"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1468,
+      "output_tokens": 142,
+      "total_tokens": 2285
+    },
+    "error": null
+  },
+  {
+    "id": 13,
+    "question": "What are the specifications, price, and stock availability of TechMart ProBook 15?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "The TechMart ProBook 15 (Product ID: LAP-001) is a TechMart laptop described as a professional laptop for programming, office work and multitasking (product_LAP-001). Its specifications are an Intel Core i5 processor, 16GB RAM, 512GB SSD storage, and a 15.6 inch display (product_LAP-001, techmart_customer_guide_chunk_000, laptop_buying_guide_chunk_006). Its listed price is PKR 150,000 (techmart_customer_guide_chunk_000, techmart_customer_guide_chunk_001, laptop_buying_guide_chunk_006), and its listed available stock is 10 units (techmart_customer_guide_chunk_001). Note that product prices and stock availability must be verified against the current structured product catalog (techmart_customer_guide_chunk_002, laptop_buying_guide_chunk_007).",
+    "citations": [
+      "product_LAP-001",
+      "techmart_customer_guide_chunk_000",
+      "techmart_customer_guide_chunk_001",
+      "techmart_customer_guide_chunk_002",
+      "laptop_buying_guide_chunk_006",
+      "laptop_buying_guide_chunk_007"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1887,
+      "output_tokens": 333,
+      "total_tokens": 4414
+    },
+    "error": null
+  },
+  {
+    "id": 14,
+    "question": "Compare the TechMart ProBook 15 and UltraBook 14 in processor, RAM, storage, and price.",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "TechMart ProBook 15 vs. TechMart UltraBook 14: Processor: The ProBook 15 has an Intel Core i5 (techmart_customer_guide_chunk_000, product_LAP-001), while the UltraBook 14 has an Intel Core i7 (techmart_customer_guide_chunk_001, product_LAP-002). RAM: Both laptops have 16GB RAM (techmart_customer_guide_chunk_000, techmart_customer_guide_chunk_001, product_LAP-001, product_LAP-002). Storage: The ProBook 15 has a 512GB SSD (techmart_customer_guide_chunk_000, techmart_customer_guide_chunk_001, product_LAP-001), whereas the UltraBook 14 has a 1TB SSD (techmart_customer_guide_chunk_001, product_LAP-002). Price: In the customer guide, the ProBook 15 is listed at PKR 150,000 (techmart_customer_guide_chunk_000, techmart_customer_guide_chunk_001) and the UltraBook 14 is listed at PKR 185,000 (techmart_customer_guide_chunk_001). Note that the customer guide states product prices must be verified against the current structured product catalog (techmart_customer_guide_chunk_002).",
+    "citations": [
+      "techmart_customer_guide_chunk_000",
+      "techmart_customer_guide_chunk_001",
+      "techmart_customer_guide_chunk_002",
+      "product_LAP-001",
+      "product_LAP-002"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1382,
+      "output_tokens": 431,
+      "total_tokens": 4688
+    },
+    "error": null
+  },
+  {
+    "id": 15,
+    "question": "What are the RAM, storage, battery capacity, and price of TechMart Smart X?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "The TechMart Smart X (Product ID: PHONE-001) has 8GB of RAM, 256GB of storage, and a 5000mAh battery capacity (product_PHONE-001, techmart_customer_guide_chunk_001, smartphone_buying_guide_chunk_006). Its listed price is PKR 85,000, though the guides note that prices should be verified against the current structured product catalog (techmart_customer_guide_chunk_002, smartphone_buying_guide_chunk_006).",
+    "citations": [
+      "product_PHONE-001",
+      "techmart_customer_guide_chunk_001",
+      "techmart_customer_guide_chunk_002",
+      "smartphone_buying_guide_chunk_006"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1881,
+      "output_tokens": 207,
+      "total_tokens": 3233
+    },
+    "error": null
+  },
+  {
+    "id": 16,
+    "question": "What is TechMart's customer support phone number?",
+    "expected_refusal": true,
+    "actual_refusal": true,
+    "refusal_correct": true,
+    "answer": "I cannot provide TechMart's customer support phone number because the provided documents do not contain one.",
+    "citations": [],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1961,
+      "output_tokens": 45,
+      "total_tokens": 2445
+    },
+    "error": null
+  },
+  {
+    "id": 17,
+    "question": "Does TechMart guarantee delivery within exactly 24 hours?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "No, TechMart does not guarantee delivery within 24 hours. TechMart explicitly states that delivery estimates are not guaranteed delivery dates (shipping_policy_chunk_003). Standard estimated delivery times are 2-4 business days for major cities, 4-7 business days for other serviceable cities, and 5-10 business days for remote areas, excluding public holidays (shipping_policy_chunk_000, techmart_customer_guide_chunk_003). These timelines are only estimates and may change due to weather conditions, courier delays, or operational disruptions (shipping_policy_chunk_001). Orders are normally processed within 1 business day after confirmation (shipping_policy_chunk_001, techmart_customer_guide_chunk_003), and the 24-hour reference in the policy applies only to contacting support if tracking information is unavailable after 24 hours from dispatch (shipping_policy_chunk_002, techmart_customer_guide_chunk_003).",
+    "citations": [
+      "shipping_policy_chunk_000",
+      "shipping_policy_chunk_001",
+      "shipping_policy_chunk_002",
+      "shipping_policy_chunk_003",
+      "techmart_customer_guide_chunk_003"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1780,
+      "output_tokens": 327,
+      "total_tokens": 3159
+    },
+    "error": null
+  },
+  {
+    "id": 18,
+    "question": "What is the exact refund processing time for refunds to mobile wallets?",
+    "expected_refusal": true,
+    "actual_refusal": true,
+    "refusal_correct": true,
+    "answer": "I cannot provide an exact refund processing time for refunds to mobile wallets because the provided context does not contain specific refund method details or an exact processing timeframe for mobile wallet refunds.",
+    "citations": [],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1955,
+      "output_tokens": 65,
+      "total_tokens": 2866
+    },
+    "error": null
+  },
+  {
+    "id": 19,
+    "question": "Does TechMart offer a lifetime warranty on its laptops?",
+    "expected_refusal": false,
+    "actual_refusal": false,
+    "refusal_correct": true,
+    "answer": "No, TechMart does not offer a lifetime warranty on its laptops. Instead, TechMart provides a limited 12-month warranty on eligible laptops and smartphones.",
+    "citations": [
+      "warranty_policy_chunk_000",
+      "techmart_customer_guide_chunk_004"
+    ],
+    "citation_valid": true,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1752,
+      "output_tokens": 89,
+      "total_tokens": 1841
+    },
+    "error": null
+  },
+  {
+    "id": 20,
+    "question": "What is the IMEI number of TechMart Smart X?",
+    "expected_refusal": true,
+    "actual_refusal": true,
+    "refusal_correct": true,
+    "answer": "I am sorry, but the provided context does not contain information about the IMEI number of the TechMart Smart X.",
+    "citations": [],
+    "citation_valid": false,
+    "citation_present": true,
+    "usage": {
+      "input_tokens": 1639,
+      "output_tokens": 48,
+      "total_tokens": 1687
+    },
+    "error": null
+  }
+]

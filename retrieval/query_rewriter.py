@@ -12,6 +12,21 @@ EXPANSIONS = {
         "gaming performance",
         "graphics",
     ],
+    "process": [
+        "processing",
+        "order processing",
+        "order preparation",
+    ],
+    "processing": [
+        "process",
+        "order processing",
+        "order preparation",
+    ],
+    "confirmed order": [
+        "order confirmation",
+        "after confirmation",
+        "business day",
+    ],
 }
 
 
@@ -32,14 +47,12 @@ def rewrite_query(query: str) -> dict:
             for term in terms:
                 normalized_term = term.lower()
 
-                # Avoid terms already present in the query
                 if re.search(
                     rf"\b{re.escape(normalized_term)}\b",
                     normalized_query,
                 ):
                     continue
 
-                # Avoid duplicate expansion terms
                 if normalized_term not in seen_terms:
                     expansion_terms.append(normalized_term)
                     seen_terms.add(normalized_term)

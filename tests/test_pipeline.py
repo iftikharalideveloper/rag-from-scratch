@@ -475,26 +475,6 @@ def test_pipeline_rejects_embedding_dimension_mismatch(
         )
 
 
-def test_pipeline_rejects_embedding_dimension_mismatch(
-    documents,
-    vector_index,
-    embedding_model,
-    reranker,
-    gemini_client,
-):
-    embedding_model.dimension = 384
-
-    with pytest.raises(ValueError, match="dimension"):
-        pipeline.run_rag_pipeline(
-            query="gaming laptop",
-            documents=documents,
-            vector_index=vector_index,
-            embedding_model=embedding_model,
-            reranker=reranker,
-            gemini_client=gemini_client,
-        )
-
-
 @pytest.mark.parametrize(
     "invalid_dimension",
     [0, -1, True, 1.5, "384", None],

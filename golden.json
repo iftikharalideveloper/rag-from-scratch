@@ -1,0 +1,164 @@
+
+[
+  {
+    "id": 1,
+    "question": "How long does delivery take in major cities?",
+    "expected_chunk_ids": [
+      "shipping_policy_chunk_000",
+      "shipping_policy_chunk_001"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 2,
+    "question": "How much is standard shipping, and when is it free?",
+    "expected_chunk_ids": [
+      "shipping_policy_chunk_001"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 3,
+    "question": "How long does TechMart take to process a confirmed order?",
+    "expected_chunk_ids": [
+      "shipping_policy_chunk_001",
+      "shipping_policy_chunk_002"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 4,
+    "question": "What should customers do if tracking information is unavailable after dispatch?",
+    "expected_chunk_ids": [
+      "shipping_policy_chunk_002"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 5,
+    "question": "Within how many days after delivery must a customer request a return?",
+    "expected_chunk_ids": [
+      "return_refund_policy_chunk_000"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 6,
+    "question": "What items must be included when returning a product?",
+    "expected_chunk_ids": [
+      "return_refund_policy_chunk_000",
+      "return_refund_policy_chunk_001"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 7,
+    "question": "How long does an approved refund normally take after inspection and approval?",
+    "expected_chunk_ids": [
+      "return_refund_policy_chunk_003"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 8,
+    "question": "How are Cash on Delivery refunds processed?",
+    "expected_chunk_ids": [
+      "return_refund_policy_chunk_003",
+      "return_refund_policy_chunk_004"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 9,
+    "question": "What is the warranty duration for eligible TechMart laptops and smartphones?",
+    "expected_chunk_ids": [
+      "warranty_policy_chunk_000"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 10,
+    "question": "Which types of defects are covered by the TechMart warranty?",
+    "expected_chunk_ids": [
+      "warranty_policy_chunk_000",
+      "warranty_policy_chunk_001"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 11,
+    "question": "How long does warranty inspection normally take?",
+    "expected_chunk_ids": [
+      "warranty_policy_chunk_003",
+      "warranty_policy_chunk_004"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 12,
+    "question": "Which payment methods does TechMart accept?",
+    "expected_chunk_ids": [
+      "payment_policy_chunk_000"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 13,
+    "question": "What are the specifications, price, and stock availability of TechMart ProBook 15?",
+    "expected_chunk_ids": [
+      "product_LAP-001"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 14,
+    "question": "Compare the TechMart ProBook 15 and UltraBook 14 in processor, RAM, storage, and price.",
+    "expected_chunk_ids": [
+      "product_LAP-001",
+      "product_LAP-002"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 15,
+    "question": "What are the RAM, storage, battery capacity, and price of TechMart Smart X?",
+    "expected_chunk_ids": [
+      "product_PHONE-001"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 16,
+    "question": "What is TechMart's customer support phone number?",
+    "expected_chunk_ids": [],
+    "expected_refusal": true
+  },
+  {
+    "id": 17,
+    "question": "Does TechMart guarantee delivery within exactly 24 hours?",
+    "expected_chunk_ids": [
+      "shipping_policy_chunk_003"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 18,
+    "question": "What is the exact refund processing time for refunds to mobile wallets?",
+    "expected_chunk_ids": [],
+    "expected_refusal": true
+  },
+  {
+    "id": 19,
+    "question": "Does TechMart offer a lifetime warranty on its laptops?",
+    "expected_chunk_ids": [
+      "warranty_policy_chunk_000"
+    ],
+    "expected_refusal": false
+  },
+  {
+    "id": 20,
+    "question": "What is the IMEI number of TechMart Smart X?",
+    "expected_chunk_ids": [],
+    "expected_refusal": true
+  }
+]

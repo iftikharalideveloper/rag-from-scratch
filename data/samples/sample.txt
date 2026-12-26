@@ -1,3 +1,0 @@
-Python is a programming language.
-Python is used in AI and Machine Learning.
-RAG stands for Retrieval-Augmented Generation.

@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import json
 import math
@@ -16,10 +15,7 @@ def load_txt(file_path: str | Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8") as file:
         content = file.read()
 
-    return [{
-        "text": content,
-        "source": path.name
-    }]
+    return [{"text": content, "source": path.name}]
 
 
 # Markdown Loader
@@ -32,10 +28,10 @@ def load_md(file_path: str | Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8") as file:
         content = file.read()
 
-    return [{
-        "text": content,
-        "source": path.name
-    }]
+    return [{"text": content, "source": path.name}]
+
+
+# PDF Loader
 
 
 # PDF Loader
@@ -49,16 +45,23 @@ def load_pdf(file_path: str | Path) -> list[dict[str, str | int]]:
 
     with pymupdf.open(path) as pdf:
         for page_number, page in enumerate(pdf, start=1):
+            # Step 1: Try normal text extraction first
             content = page.get_text()
 
+            # Step 2: Use OCR only if normal extraction is empty
+            if not content.strip():
+                ocr_textpage = page.get_textpage_ocr(language="eng", dpi=300, full=True)
+
+                content = page.get_text(textpage=ocr_textpage)
+
+            # Step 3: Skip pages where even OCR finds no text
             if not content.strip():
                 continue
 
-            documents.append({
-                "text": content,
-                "source": path.name,
-                "page": page_number
-            })
+            # Step 4: Preserve existing metadata
+            documents.append(
+                {"text": content, "source": path.name, "page": page_number}
+            )
 
     return documents
 
@@ -84,7 +87,7 @@ def load_products(file_path: str | Path) -> list[dict]:
         "price_pkr",
         "stock",
         "description",
-        "specifications"
+        "specifications",
     }
 
     seen_product_ids = set()
@@ -93,9 +96,7 @@ def load_products(file_path: str | Path) -> list[dict]:
 
         # Product must be an object
         if not isinstance(product, dict):
-            raise ValueError(
-                f"Product at index {index} must be an object"
-            )
+            raise ValueError(f"Product at index {index} must be an object")
 
         # Required fields
         missing_fields = required_fields - product.keys()
@@ -107,30 +108,21 @@ def load_products(file_path: str | Path) -> list[dict]:
             )
 
         # Required text fields
-        text_fields = [
-            "product_id",
-            "name",
-            "category",
-            "brand",
-            "description"
-        ]
+        text_fields = ["product_id", "name", "category", "brand", "description"]
 
         for field in text_fields:
             value = product[field]
 
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(
-                    f"Product at index {index}: "
-                    f"{field} must be a non-empty string"
+                    f"Product at index {index}: " f"{field} must be a non-empty string"
                 )
 
         # Unique Product ID
         product_id = product["product_id"].strip()
 
         if product_id in seen_product_ids:
-            raise ValueError(
-                f"Duplicate product_id: {product_id}"
-            )
+            raise ValueError(f"Duplicate product_id: {product_id}")
 
         seen_product_ids.add(product_id)
 
@@ -144,28 +136,21 @@ def load_products(file_path: str | Path) -> list[dict]:
             or price < 0
         ):
             raise ValueError(
-                f"Product at index {index}: "
-                "price_pkr must be a non-negative number"
+                f"Product at index {index}: " "price_pkr must be a non-negative number"
             )
 
         # Stock validation
         stock = product["stock"]
 
-        if (
-            isinstance(stock, bool)
-            or not isinstance(stock, int)
-            or stock < 0
-        ):
+        if isinstance(stock, bool) or not isinstance(stock, int) or stock < 0:
             raise ValueError(
-                f"Product at index {index}: "
-                "stock must be a non-negative integer"
+                f"Product at index {index}: " "stock must be a non-negative integer"
             )
 
         # Specifications validation
         if not isinstance(product["specifications"], dict):
             raise ValueError(
-                f"Product at index {index}: "
-                "specifications must be a dictionary"
+                f"Product at index {index}: " "specifications must be a dictionary"
             )
 
     return products

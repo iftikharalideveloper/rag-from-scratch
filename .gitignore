@@ -3,13 +3,16 @@
 
 # Environment variables and secrets
 .env
+.env.*
+!.env.example
 
 # Python cache
 __pycache__/
 *.py[cod]
-
-# Testing cache
 .pytest_cache/
 
 # IDE settings
 .vscode/
+
+# Project-specific private blueprint
+project_blueprint.md
