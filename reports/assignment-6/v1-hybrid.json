@@ -1,0 +1,641 @@
+{
+    "version": "V1",
+    "method": "BM25 + Vector + Reciprocal Rank Fusion",
+    "timestamp_utc": "2026-12-26T16:08:54.273137+00:00",
+    "corpus_chunks": 102,
+    "golden_questions": 20,
+    "answerable_questions": 17,
+    "refusal_questions_excluded": 3,
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_dimensions": 384,
+    "embedding_device": "cpu",
+    "document_prefix": "passage:",
+    "query_prefix": "query:",
+    "normalized_embeddings": true,
+    "bm25_candidate_k": 5,
+    "vector_candidate_k": 5,
+    "final_top_k": 5,
+    "rrf_k": 60,
+    "zero_score_bm25_results_filtered": true,
+    "reranker": null,
+    "hybrid_search": true,
+    "query_rewriting": false,
+    "neighbor_expansion": false,
+    "micro_recall_at_5": 0.7916666666666666,
+    "macro_recall_at_5": 0.8235294117647058,
+    "total_hits": 19,
+    "total_expected": 24,
+    "results": [
+        {
+            "id": 1,
+            "question": "How long does delivery take in major cities?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_000",
+                "shipping_policy_chunk_001"
+            ],
+            "bm25_candidate_ids": [
+                "shipping_policy_chunk_000",
+                "laptop_troubleshooting_guide_chunk_005",
+                "techmart_customer_guide_chunk_003",
+                "smartphone_buying_guide_chunk_002",
+                "order_cancellation_policy_chunk_000"
+            ],
+            "vector_candidate_ids": [
+                "shipping_policy_chunk_000",
+                "shipping_policy_chunk_002",
+                "techmart_customer_guide_chunk_003",
+                "shipping_policy_chunk_001",
+                "shipping_policy_chunk_003"
+            ],
+            "retrieved_chunk_ids": [
+                "shipping_policy_chunk_000",
+                "techmart_customer_guide_chunk_003",
+                "laptop_troubleshooting_guide_chunk_005",
+                "shipping_policy_chunk_002",
+                "smartphone_buying_guide_chunk_002"
+            ],
+            "found_chunk_ids": [
+                "shipping_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [
+                "shipping_policy_chunk_001"
+            ],
+            "hits": 1,
+            "expected": 2,
+            "recall_at_5": 0.5
+        },
+        {
+            "id": 2,
+            "question": "How much is standard shipping, and when is it free?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_001"
+            ],
+            "bm25_candidate_ids": [
+                "techmart_customer_guide_chunk_007",
+                "laptop_buying_guide_chunk_002",
+                "order_cancellation_policy_chunk_003",
+                "shipping_policy_chunk_004",
+                "techmart_customer_guide_chunk_006"
+            ],
+            "vector_candidate_ids": [
+                "shipping_policy_chunk_001",
+                "techmart_customer_guide_chunk_003",
+                "shipping_policy_chunk_000",
+                "techmart_customer_guide_chunk_004",
+                "techmart_customer_guide_chunk_006"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_006",
+                "techmart_customer_guide_chunk_007",
+                "shipping_policy_chunk_001",
+                "laptop_buying_guide_chunk_002",
+                "techmart_customer_guide_chunk_003"
+            ],
+            "found_chunk_ids": [
+                "shipping_policy_chunk_001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 3,
+            "question": "How long does TechMart take to process a confirmed order?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_001",
+                "shipping_policy_chunk_002"
+            ],
+            "bm25_candidate_ids": [
+                "laptop_troubleshooting_guide_chunk_005",
+                "order_cancellation_policy_chunk_000",
+                "order_cancellation_policy_chunk_001",
+                "order_cancellation_policy_chunk_003",
+                "order_cancellation_policy_chunk_004"
+            ],
+            "vector_candidate_ids": [
+                "order_cancellation_policy_chunk_001",
+                "order_cancellation_policy_chunk_002",
+                "shipping_policy_chunk_002",
+                "order_cancellation_policy_chunk_003",
+                "order_cancellation_policy_chunk_000"
+            ],
+            "retrieved_chunk_ids": [
+                "order_cancellation_policy_chunk_001",
+                "order_cancellation_policy_chunk_000",
+                "order_cancellation_policy_chunk_003",
+                "laptop_troubleshooting_guide_chunk_005",
+                "order_cancellation_policy_chunk_002"
+            ],
+            "found_chunk_ids": [],
+            "missed_chunk_ids": [
+                "shipping_policy_chunk_001",
+                "shipping_policy_chunk_002"
+            ],
+            "hits": 0,
+            "expected": 2,
+            "recall_at_5": 0.0
+        },
+        {
+            "id": 4,
+            "question": "What should customers do if tracking information is unavailable after dispatch?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_002"
+            ],
+            "bm25_candidate_ids": [
+                "shipping_policy_chunk_002",
+                "techmart_customer_guide_chunk_003",
+                "techmart_customer_guide_chunk_004",
+                "shipping_policy_chunk_003",
+                "order_cancellation_policy_chunk_000"
+            ],
+            "vector_candidate_ids": [
+                "shipping_policy_chunk_002",
+                "order_cancellation_policy_chunk_003",
+                "shipping_policy_chunk_003",
+                "order_cancellation_policy_chunk_001",
+                "order_cancellation_policy_chunk_010"
+            ],
+            "retrieved_chunk_ids": [
+                "shipping_policy_chunk_002",
+                "shipping_policy_chunk_003",
+                "techmart_customer_guide_chunk_003",
+                "order_cancellation_policy_chunk_003",
+                "techmart_customer_guide_chunk_004"
+            ],
+            "found_chunk_ids": [
+                "shipping_policy_chunk_002"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 5,
+            "question": "Within how many days after delivery must a customer request a return?",
+            "expected_chunk_ids": [
+                "return_refund_policy_chunk_000"
+            ],
+            "bm25_candidate_ids": [
+                "techmart_customer_guide_chunk_004",
+                "return_refund_policy_chunk_002",
+                "order_cancellation_policy_chunk_005",
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_000"
+            ],
+            "vector_candidate_ids": [
+                "return_refund_policy_chunk_000",
+                "return_refund_policy_chunk_001",
+                "techmart_customer_guide_chunk_004",
+                "return_refund_policy_chunk_003",
+                "shipping_policy_chunk_002"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_004",
+                "return_refund_policy_chunk_000",
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_002",
+                "return_refund_policy_chunk_001"
+            ],
+            "found_chunk_ids": [
+                "return_refund_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 6,
+            "question": "What items must be included when returning a product?",
+            "expected_chunk_ids": [
+                "return_refund_policy_chunk_000",
+                "return_refund_policy_chunk_001"
+            ],
+            "bm25_candidate_ids": [
+                "return_refund_policy_chunk_001",
+                "order_cancellation_policy_chunk_000",
+                "techmart_customer_guide_chunk_007",
+                "payment_policy_chunk_002",
+                "order_cancellation_policy_chunk_002"
+            ],
+            "vector_candidate_ids": [
+                "return_refund_policy_chunk_001",
+                "return_refund_policy_chunk_000",
+                "techmart_customer_guide_chunk_004",
+                "return_refund_policy_chunk_002",
+                "shipping_policy_chunk_004"
+            ],
+            "retrieved_chunk_ids": [
+                "return_refund_policy_chunk_001",
+                "order_cancellation_policy_chunk_000",
+                "return_refund_policy_chunk_000",
+                "techmart_customer_guide_chunk_007",
+                "techmart_customer_guide_chunk_004"
+            ],
+            "found_chunk_ids": [
+                "return_refund_policy_chunk_000",
+                "return_refund_policy_chunk_001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 7,
+            "question": "How long does an approved refund normally take after inspection and approval?",
+            "expected_chunk_ids": [
+                "return_refund_policy_chunk_003"
+            ],
+            "bm25_candidate_ids": [
+                "return_refund_policy_chunk_003",
+                "techmart_customer_guide_chunk_004",
+                "order_cancellation_policy_chunk_007",
+                "laptop_troubleshooting_guide_chunk_005",
+                "order_cancellation_policy_chunk_000"
+            ],
+            "vector_candidate_ids": [
+                "return_refund_policy_chunk_003",
+                "techmart_customer_guide_chunk_004",
+                "warranty_policy_chunk_003",
+                "warranty_policy_chunk_004",
+                "return_refund_policy_chunk_002"
+            ],
+            "retrieved_chunk_ids": [
+                "return_refund_policy_chunk_003",
+                "techmart_customer_guide_chunk_004",
+                "order_cancellation_policy_chunk_007",
+                "warranty_policy_chunk_003",
+                "laptop_troubleshooting_guide_chunk_005"
+            ],
+            "found_chunk_ids": [
+                "return_refund_policy_chunk_003"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 8,
+            "question": "How are Cash on Delivery refunds processed?",
+            "expected_chunk_ids": [
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_004"
+            ],
+            "bm25_candidate_ids": [
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_004",
+                "payment_policy_chunk_001",
+                "payment_policy_chunk_000",
+                "techmart_customer_guide_chunk_003"
+            ],
+            "vector_candidate_ids": [
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_004",
+                "order_cancellation_policy_chunk_007",
+                "order_cancellation_policy_chunk_010",
+                "order_cancellation_policy_chunk_006"
+            ],
+            "retrieved_chunk_ids": [
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_004",
+                "payment_policy_chunk_001",
+                "order_cancellation_policy_chunk_007",
+                "payment_policy_chunk_000"
+            ],
+            "found_chunk_ids": [
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_004"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 9,
+            "question": "What is the warranty duration for eligible TechMart laptops and smartphones?",
+            "expected_chunk_ids": [
+                "warranty_policy_chunk_000"
+            ],
+            "bm25_candidate_ids": [
+                "techmart_customer_guide_chunk_005",
+                "warranty_policy_chunk_000",
+                "warranty_policy_chunk_005",
+                "warranty_policy_chunk_004",
+                "laptop_troubleshooting_guide_chunk_013"
+            ],
+            "vector_candidate_ids": [
+                "warranty_policy_chunk_000",
+                "techmart_customer_guide_chunk_005",
+                "laptop_troubleshooting_guide_chunk_014",
+                "laptop_troubleshooting_guide_chunk_013",
+                "smartphone_troubleshooting_guide_chunk_017"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_005",
+                "warranty_policy_chunk_000",
+                "laptop_troubleshooting_guide_chunk_013",
+                "warranty_policy_chunk_005",
+                "laptop_troubleshooting_guide_chunk_014"
+            ],
+            "found_chunk_ids": [
+                "warranty_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 10,
+            "question": "Which types of defects are covered by the TechMart warranty?",
+            "expected_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "warranty_policy_chunk_001"
+            ],
+            "bm25_candidate_ids": [
+                "warranty_policy_chunk_000",
+                "warranty_policy_chunk_001",
+                "laptop_troubleshooting_guide_chunk_014",
+                "warranty_policy_chunk_002",
+                "techmart_customer_guide_chunk_005"
+            ],
+            "vector_candidate_ids": [
+                "laptop_troubleshooting_guide_chunk_014",
+                "warranty_policy_chunk_000",
+                "smartphone_troubleshooting_guide_chunk_017",
+                "warranty_policy_chunk_002",
+                "laptop_troubleshooting_guide_chunk_013"
+            ],
+            "retrieved_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "laptop_troubleshooting_guide_chunk_014",
+                "warranty_policy_chunk_002",
+                "warranty_policy_chunk_001",
+                "smartphone_troubleshooting_guide_chunk_017"
+            ],
+            "found_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "warranty_policy_chunk_001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 11,
+            "question": "How long does warranty inspection normally take?",
+            "expected_chunk_ids": [
+                "warranty_policy_chunk_003",
+                "warranty_policy_chunk_004"
+            ],
+            "bm25_candidate_ids": [
+                "techmart_customer_guide_chunk_005",
+                "warranty_policy_chunk_003",
+                "laptop_troubleshooting_guide_chunk_013",
+                "smartphone_troubleshooting_guide_chunk_017",
+                "laptop_troubleshooting_guide_chunk_014"
+            ],
+            "vector_candidate_ids": [
+                "techmart_customer_guide_chunk_005",
+                "warranty_policy_chunk_003",
+                "warranty_policy_chunk_004",
+                "laptop_troubleshooting_guide_chunk_014",
+                "techmart_customer_guide_chunk_004"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_005",
+                "warranty_policy_chunk_003",
+                "laptop_troubleshooting_guide_chunk_014",
+                "laptop_troubleshooting_guide_chunk_013",
+                "warranty_policy_chunk_004"
+            ],
+            "found_chunk_ids": [
+                "warranty_policy_chunk_003",
+                "warranty_policy_chunk_004"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 12,
+            "question": "Which payment methods does TechMart accept?",
+            "expected_chunk_ids": [
+                "payment_policy_chunk_000"
+            ],
+            "bm25_candidate_ids": [
+                "payment_policy_chunk_000",
+                "techmart_customer_guide_chunk_006",
+                "payment_policy_chunk_002",
+                "payment_policy_chunk_005",
+                "return_refund_policy_chunk_003"
+            ],
+            "vector_candidate_ids": [
+                "payment_policy_chunk_000",
+                "payment_policy_chunk_002",
+                "techmart_customer_guide_chunk_006",
+                "payment_policy_chunk_001",
+                "payment_policy_chunk_003"
+            ],
+            "retrieved_chunk_ids": [
+                "payment_policy_chunk_000",
+                "techmart_customer_guide_chunk_006",
+                "payment_policy_chunk_002",
+                "payment_policy_chunk_005",
+                "payment_policy_chunk_001"
+            ],
+            "found_chunk_ids": [
+                "payment_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 13,
+            "question": "What are the specifications, price, and stock availability of TechMart ProBook 15?",
+            "expected_chunk_ids": [
+                "product_LAP-001"
+            ],
+            "bm25_candidate_ids": [
+                "laptop_buying_guide_chunk_006",
+                "laptop_buying_guide_chunk_007",
+                "warranty_policy_chunk_003",
+                "return_refund_policy_chunk_004",
+                "warranty_policy_chunk_004"
+            ],
+            "vector_candidate_ids": [
+                "laptop_buying_guide_chunk_006",
+                "product_LAP-001",
+                "techmart_customer_guide_chunk_000",
+                "techmart_customer_guide_chunk_001",
+                "techmart_customer_guide_chunk_002"
+            ],
+            "retrieved_chunk_ids": [
+                "laptop_buying_guide_chunk_006",
+                "laptop_buying_guide_chunk_007",
+                "product_LAP-001",
+                "warranty_policy_chunk_003",
+                "techmart_customer_guide_chunk_000"
+            ],
+            "found_chunk_ids": [
+                "product_LAP-001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 14,
+            "question": "Compare the TechMart ProBook 15 and UltraBook 14 in processor, RAM, storage, and price.",
+            "expected_chunk_ids": [
+                "product_LAP-001",
+                "product_LAP-002"
+            ],
+            "bm25_candidate_ids": [
+                "techmart_customer_guide_chunk_002",
+                "laptop_buying_guide_chunk_006",
+                "techmart_customer_guide_chunk_003",
+                "smartphone_buying_guide_chunk_005",
+                "product_LAP-002"
+            ],
+            "vector_candidate_ids": [
+                "laptop_buying_guide_chunk_006",
+                "techmart_customer_guide_chunk_001",
+                "product_LAP-002",
+                "product_LAP-001",
+                "techmart_customer_guide_chunk_002"
+            ],
+            "retrieved_chunk_ids": [
+                "laptop_buying_guide_chunk_006",
+                "techmart_customer_guide_chunk_002",
+                "product_LAP-002",
+                "techmart_customer_guide_chunk_001",
+                "techmart_customer_guide_chunk_003"
+            ],
+            "found_chunk_ids": [
+                "product_LAP-002"
+            ],
+            "missed_chunk_ids": [
+                "product_LAP-001"
+            ],
+            "hits": 1,
+            "expected": 2,
+            "recall_at_5": 0.5
+        },
+        {
+            "id": 15,
+            "question": "What are the RAM, storage, battery capacity, and price of TechMart Smart X?",
+            "expected_chunk_ids": [
+                "product_PHONE-001"
+            ],
+            "bm25_candidate_ids": [
+                "techmart_customer_guide_chunk_002",
+                "techmart_customer_guide_chunk_003",
+                "smartphone_buying_guide_chunk_006",
+                "order_cancellation_policy_chunk_000",
+                "laptop_buying_guide_chunk_004"
+            ],
+            "vector_candidate_ids": [
+                "product_PHONE-001",
+                "smartphone_buying_guide_chunk_006",
+                "techmart_customer_guide_chunk_001",
+                "techmart_customer_guide_chunk_002",
+                "laptop_buying_guide_chunk_006"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_002",
+                "smartphone_buying_guide_chunk_006",
+                "product_PHONE-001",
+                "techmart_customer_guide_chunk_003",
+                "techmart_customer_guide_chunk_001"
+            ],
+            "found_chunk_ids": [
+                "product_PHONE-001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 17,
+            "question": "Does TechMart guarantee delivery within exactly 24 hours?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_003"
+            ],
+            "bm25_candidate_ids": [
+                "shipping_policy_chunk_002",
+                "techmart_customer_guide_chunk_003",
+                "warranty_policy_chunk_004",
+                "techmart_customer_guide_chunk_004",
+                "laptop_troubleshooting_guide_chunk_013"
+            ],
+            "vector_candidate_ids": [
+                "shipping_policy_chunk_000",
+                "shipping_policy_chunk_002",
+                "return_refund_policy_chunk_000",
+                "warranty_policy_chunk_000",
+                "shipping_policy_chunk_003"
+            ],
+            "retrieved_chunk_ids": [
+                "shipping_policy_chunk_002",
+                "shipping_policy_chunk_000",
+                "techmart_customer_guide_chunk_003",
+                "warranty_policy_chunk_004",
+                "return_refund_policy_chunk_000"
+            ],
+            "found_chunk_ids": [],
+            "missed_chunk_ids": [
+                "shipping_policy_chunk_003"
+            ],
+            "hits": 0,
+            "expected": 1,
+            "recall_at_5": 0.0
+        },
+        {
+            "id": 19,
+            "question": "Does TechMart offer a lifetime warranty on its laptops?",
+            "expected_chunk_ids": [
+                "warranty_policy_chunk_000"
+            ],
+            "bm25_candidate_ids": [
+                "warranty_policy_chunk_003",
+                "warranty_policy_chunk_000",
+                "return_refund_policy_chunk_005",
+                "return_refund_policy_chunk_004",
+                "warranty_policy_chunk_005"
+            ],
+            "vector_candidate_ids": [
+                "warranty_policy_chunk_000",
+                "laptop_troubleshooting_guide_chunk_014",
+                "smartphone_troubleshooting_guide_chunk_017",
+                "laptop_troubleshooting_guide_chunk_013",
+                "techmart_customer_guide_chunk_005"
+            ],
+            "retrieved_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "warranty_policy_chunk_003",
+                "laptop_troubleshooting_guide_chunk_014",
+                "return_refund_policy_chunk_005",
+                "smartphone_troubleshooting_guide_chunk_017"
+            ],
+            "found_chunk_ids": [
+                "warranty_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        }
+    ]
+}

@@ -1,0 +1,805 @@
+{
+    "evaluation": "Assignment 6 - V2 Full Pipeline",
+    "generated_at_utc": "2026-12-26T16:21:08.345630+00:00",
+    "configuration": {
+        "corpus_chunks": 102,
+        "golden_questions": 20,
+        "answerable_questions": 17,
+        "refusal_questions_excluded": 3,
+        "embedding_model": "intfloat/multilingual-e5-small",
+        "embedding_dimensions": 384,
+        "reranker_model": "Horizon-Labs/multilingual-reranker-small",
+        "reranker_device": "cpu",
+        "bm25_enabled": true,
+        "vector_search_enabled": true,
+        "rrf_enabled": true,
+        "rrf_constant": 60,
+        "retrieval_top_k": 10,
+        "hybrid_candidates_before_neighbor_expansion": 10,
+        "final_top_k": 5,
+        "query_rewriting": true,
+        "retrieval_uses": "rewritten query",
+        "reranking_uses": "original query",
+        "neighbor_expansion": true,
+        "neighbor_strategy": "previous, current, next",
+        "filters": "None; no restrictive filters applied",
+        "recall_metric_uses": "retrieved_documents only",
+        "context_documents_used_for_recall": false
+    },
+    "metrics": {
+        "evaluated_questions": 17,
+        "expected_relevant_chunks": 24,
+        "retrieved_relevant_chunks": 24,
+        "micro_recall_at_5": 1.0,
+        "macro_recall_at_5": 1.0
+    },
+    "results": [
+        {
+            "id": 1,
+            "question": "How long does delivery take in major cities?",
+            "rewritten_query": "how long does delivery take in major cities?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_000",
+                "shipping_policy_chunk_001"
+            ],
+            "retrieved_chunk_ids": [
+                "shipping_policy_chunk_000",
+                "shipping_policy_chunk_001",
+                "techmart_customer_guide_chunk_003",
+                "shipping_policy_chunk_002",
+                "shipping_policy_chunk_003"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "shipping_policy_chunk_000",
+                    "rerank_score": 0.9252539873123169
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_001",
+                    "rerank_score": 0.913749635219574
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_003",
+                    "rerank_score": 0.8096783757209778
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_002",
+                    "rerank_score": 0.1867981255054474
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_003",
+                    "rerank_score": 0.1289420872926712
+                }
+            ],
+            "found_chunk_ids": [
+                "shipping_policy_chunk_000",
+                "shipping_policy_chunk_001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 2,
+            "question": "How much is standard shipping, and when is it free?",
+            "rewritten_query": "how much is standard shipping, and when is it free?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_001"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_004",
+                "shipping_policy_chunk_000",
+                "shipping_policy_chunk_001",
+                "techmart_customer_guide_chunk_003",
+                "techmart_customer_guide_chunk_006"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_004",
+                    "rerank_score": 0.9783864617347717
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_000",
+                    "rerank_score": 0.9138551354408264
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_001",
+                    "rerank_score": 0.8957895040512085
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_003",
+                    "rerank_score": 0.8842121362686157
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_006",
+                    "rerank_score": 0.015407796949148178
+                }
+            ],
+            "found_chunk_ids": [
+                "shipping_policy_chunk_001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 3,
+            "question": "How long does TechMart take to process a confirmed order?",
+            "rewritten_query": "how long does techmart take to process a confirmed order? processing order processing order preparation order confirmation after confirmation business day",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_001",
+                "shipping_policy_chunk_002"
+            ],
+            "retrieved_chunk_ids": [
+                "shipping_policy_chunk_002",
+                "shipping_policy_chunk_001",
+                "shipping_policy_chunk_000",
+                "order_cancellation_policy_chunk_002",
+                "warranty_policy_chunk_004"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "shipping_policy_chunk_002",
+                    "rerank_score": 0.9772836565971375
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_001",
+                    "rerank_score": 0.9619885087013245
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_000",
+                    "rerank_score": 0.956448495388031
+                },
+                {
+                    "chunk_id": "order_cancellation_policy_chunk_002",
+                    "rerank_score": 0.637275218963623
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_004",
+                    "rerank_score": 0.5854553580284119
+                }
+            ],
+            "found_chunk_ids": [
+                "shipping_policy_chunk_001",
+                "shipping_policy_chunk_002"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 4,
+            "question": "What should customers do if tracking information is unavailable after dispatch?",
+            "rewritten_query": "what should customers do if tracking information is unavailable after dispatch?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_002"
+            ],
+            "retrieved_chunk_ids": [
+                "shipping_policy_chunk_003",
+                "techmart_customer_guide_chunk_004",
+                "shipping_policy_chunk_002",
+                "techmart_customer_guide_chunk_003",
+                "shipping_policy_chunk_004"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "shipping_policy_chunk_003",
+                    "rerank_score": 0.9947999715805054
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_004",
+                    "rerank_score": 0.9901280999183655
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_002",
+                    "rerank_score": 0.9675512909889221
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_003",
+                    "rerank_score": 0.8867530822753906
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_004",
+                    "rerank_score": 0.7691089510917664
+                }
+            ],
+            "found_chunk_ids": [
+                "shipping_policy_chunk_002"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 5,
+            "question": "Within how many days after delivery must a customer request a return?",
+            "rewritten_query": "within how many days after delivery must a customer request a return?",
+            "expected_chunk_ids": [
+                "return_refund_policy_chunk_000"
+            ],
+            "retrieved_chunk_ids": [
+                "return_refund_policy_chunk_000",
+                "return_refund_policy_chunk_001",
+                "return_refund_policy_chunk_003",
+                "techmart_customer_guide_chunk_004",
+                "return_refund_policy_chunk_002"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "return_refund_policy_chunk_000",
+                    "rerank_score": 0.9932364821434021
+                },
+                {
+                    "chunk_id": "return_refund_policy_chunk_001",
+                    "rerank_score": 0.9930563569068909
+                },
+                {
+                    "chunk_id": "return_refund_policy_chunk_003",
+                    "rerank_score": 0.9901245832443237
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_004",
+                    "rerank_score": 0.9799790382385254
+                },
+                {
+                    "chunk_id": "return_refund_policy_chunk_002",
+                    "rerank_score": 0.9517735242843628
+                }
+            ],
+            "found_chunk_ids": [
+                "return_refund_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 6,
+            "question": "What items must be included when returning a product?",
+            "rewritten_query": "what items must be included when returning a product?",
+            "expected_chunk_ids": [
+                "return_refund_policy_chunk_000",
+                "return_refund_policy_chunk_001"
+            ],
+            "retrieved_chunk_ids": [
+                "return_refund_policy_chunk_002",
+                "return_refund_policy_chunk_000",
+                "return_refund_policy_chunk_001",
+                "techmart_customer_guide_chunk_004",
+                "order_cancellation_policy_chunk_005"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "return_refund_policy_chunk_002",
+                    "rerank_score": 0.9927822351455688
+                },
+                {
+                    "chunk_id": "return_refund_policy_chunk_000",
+                    "rerank_score": 0.9552842378616333
+                },
+                {
+                    "chunk_id": "return_refund_policy_chunk_001",
+                    "rerank_score": 0.9440348744392395
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_004",
+                    "rerank_score": 0.5433457493782043
+                },
+                {
+                    "chunk_id": "order_cancellation_policy_chunk_005",
+                    "rerank_score": 0.22942079603672028
+                }
+            ],
+            "found_chunk_ids": [
+                "return_refund_policy_chunk_000",
+                "return_refund_policy_chunk_001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 7,
+            "question": "How long does an approved refund normally take after inspection and approval?",
+            "rewritten_query": "how long does an approved refund normally take after inspection and approval?",
+            "expected_chunk_ids": [
+                "return_refund_policy_chunk_003"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_005",
+                "return_refund_policy_chunk_003",
+                "techmart_customer_guide_chunk_004",
+                "return_refund_policy_chunk_000",
+                "warranty_policy_chunk_004"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_005",
+                    "rerank_score": 0.9907703399658203
+                },
+                {
+                    "chunk_id": "return_refund_policy_chunk_003",
+                    "rerank_score": 0.9854826927185059
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_004",
+                    "rerank_score": 0.9105059504508972
+                },
+                {
+                    "chunk_id": "return_refund_policy_chunk_000",
+                    "rerank_score": 0.7313034534454346
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_004",
+                    "rerank_score": 0.5726146697998047
+                }
+            ],
+            "found_chunk_ids": [
+                "return_refund_policy_chunk_003"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 8,
+            "question": "How are Cash on Delivery refunds processed?",
+            "rewritten_query": "how are cash on delivery refunds processed?",
+            "expected_chunk_ids": [
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_004"
+            ],
+            "retrieved_chunk_ids": [
+                "return_refund_policy_chunk_004",
+                "return_refund_policy_chunk_003",
+                "order_cancellation_policy_chunk_007",
+                "order_cancellation_policy_chunk_006",
+                "order_cancellation_policy_chunk_010"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "return_refund_policy_chunk_004",
+                    "rerank_score": 0.9818093776702881
+                },
+                {
+                    "chunk_id": "return_refund_policy_chunk_003",
+                    "rerank_score": 0.8706899881362915
+                },
+                {
+                    "chunk_id": "order_cancellation_policy_chunk_007",
+                    "rerank_score": 0.8046022057533264
+                },
+                {
+                    "chunk_id": "order_cancellation_policy_chunk_006",
+                    "rerank_score": 0.4770207405090332
+                },
+                {
+                    "chunk_id": "order_cancellation_policy_chunk_010",
+                    "rerank_score": 0.2622355818748474
+                }
+            ],
+            "found_chunk_ids": [
+                "return_refund_policy_chunk_003",
+                "return_refund_policy_chunk_004"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 9,
+            "question": "What is the warranty duration for eligible TechMart laptops and smartphones?",
+            "rewritten_query": "what is the warranty duration for eligible techmart laptops and smartphones?",
+            "expected_chunk_ids": [
+                "warranty_policy_chunk_000"
+            ],
+            "retrieved_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "techmart_customer_guide_chunk_005",
+                "techmart_customer_guide_chunk_004",
+                "warranty_policy_chunk_004",
+                "warranty_policy_chunk_005"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "warranty_policy_chunk_000",
+                    "rerank_score": 0.9972289204597473
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_005",
+                    "rerank_score": 0.995621383190155
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_004",
+                    "rerank_score": 0.9870109558105469
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_004",
+                    "rerank_score": 0.627457857131958
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_005",
+                    "rerank_score": 0.5952645540237427
+                }
+            ],
+            "found_chunk_ids": [
+                "warranty_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 10,
+            "question": "Which types of defects are covered by the TechMart warranty?",
+            "rewritten_query": "which types of defects are covered by the techmart warranty?",
+            "expected_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "warranty_policy_chunk_001"
+            ],
+            "retrieved_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "warranty_policy_chunk_001",
+                "warranty_policy_chunk_002",
+                "smartphone_troubleshooting_guide_chunk_017",
+                "smartphone_troubleshooting_guide_chunk_016"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "warranty_policy_chunk_000",
+                    "rerank_score": 0.9984403252601624
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_001",
+                    "rerank_score": 0.9980880618095398
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_002",
+                    "rerank_score": 0.9959048628807068
+                },
+                {
+                    "chunk_id": "smartphone_troubleshooting_guide_chunk_017",
+                    "rerank_score": 0.9721506237983704
+                },
+                {
+                    "chunk_id": "smartphone_troubleshooting_guide_chunk_016",
+                    "rerank_score": 0.9547616243362427
+                }
+            ],
+            "found_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "warranty_policy_chunk_001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 11,
+            "question": "How long does warranty inspection normally take?",
+            "rewritten_query": "how long does warranty inspection normally take?",
+            "expected_chunk_ids": [
+                "warranty_policy_chunk_003",
+                "warranty_policy_chunk_004"
+            ],
+            "retrieved_chunk_ids": [
+                "warranty_policy_chunk_004",
+                "techmart_customer_guide_chunk_005",
+                "warranty_policy_chunk_003",
+                "techmart_customer_guide_chunk_004",
+                "warranty_policy_chunk_001"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "warranty_policy_chunk_004",
+                    "rerank_score": 0.9856247901916504
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_005",
+                    "rerank_score": 0.9637715816497803
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_003",
+                    "rerank_score": 0.9485671520233154
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_004",
+                    "rerank_score": 0.8869539499282837
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_001",
+                    "rerank_score": 0.3573639392852783
+                }
+            ],
+            "found_chunk_ids": [
+                "warranty_policy_chunk_003",
+                "warranty_policy_chunk_004"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 12,
+            "question": "Which payment methods does TechMart accept?",
+            "rewritten_query": "which payment methods does techmart accept?",
+            "expected_chunk_ids": [
+                "payment_policy_chunk_000"
+            ],
+            "retrieved_chunk_ids": [
+                "payment_policy_chunk_000",
+                "payment_policy_chunk_001",
+                "payment_policy_chunk_003",
+                "payment_policy_chunk_002",
+                "techmart_customer_guide_chunk_007"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "payment_policy_chunk_000",
+                    "rerank_score": 0.9986672401428223
+                },
+                {
+                    "chunk_id": "payment_policy_chunk_001",
+                    "rerank_score": 0.9984623193740845
+                },
+                {
+                    "chunk_id": "payment_policy_chunk_003",
+                    "rerank_score": 0.993695080280304
+                },
+                {
+                    "chunk_id": "payment_policy_chunk_002",
+                    "rerank_score": 0.9903900623321533
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_007",
+                    "rerank_score": 0.9868534803390503
+                }
+            ],
+            "found_chunk_ids": [
+                "payment_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 13,
+            "question": "What are the specifications, price, and stock availability of TechMart ProBook 15?",
+            "rewritten_query": "what are the specifications, price, and stock availability of techmart probook 15?",
+            "expected_chunk_ids": [
+                "product_LAP-001"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_000",
+                "laptop_buying_guide_chunk_007",
+                "product_LAP-001",
+                "techmart_customer_guide_chunk_002",
+                "laptop_buying_guide_chunk_006"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_000",
+                    "rerank_score": 0.9975011944770813
+                },
+                {
+                    "chunk_id": "laptop_buying_guide_chunk_007",
+                    "rerank_score": 0.9963668584823608
+                },
+                {
+                    "chunk_id": "product_LAP-001",
+                    "rerank_score": 0.9757201671600342
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_002",
+                    "rerank_score": 0.9602043032646179
+                },
+                {
+                    "chunk_id": "laptop_buying_guide_chunk_006",
+                    "rerank_score": 0.9397259950637817
+                }
+            ],
+            "found_chunk_ids": [
+                "product_LAP-001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 14,
+            "question": "Compare the TechMart ProBook 15 and UltraBook 14 in processor, RAM, storage, and price.",
+            "rewritten_query": "compare the techmart probook 15 and ultrabook 14 in processor, ram, storage, and price.",
+            "expected_chunk_ids": [
+                "product_LAP-001",
+                "product_LAP-002"
+            ],
+            "retrieved_chunk_ids": [
+                "techmart_customer_guide_chunk_000",
+                "techmart_customer_guide_chunk_001",
+                "techmart_customer_guide_chunk_002",
+                "product_LAP-002",
+                "product_LAP-001"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_000",
+                    "rerank_score": 0.9966588020324707
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_001",
+                    "rerank_score": 0.9959975481033325
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_002",
+                    "rerank_score": 0.9918477535247803
+                },
+                {
+                    "chunk_id": "product_LAP-002",
+                    "rerank_score": 0.9832313060760498
+                },
+                {
+                    "chunk_id": "product_LAP-001",
+                    "rerank_score": 0.9814999103546143
+                }
+            ],
+            "found_chunk_ids": [
+                "product_LAP-001",
+                "product_LAP-002"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 2,
+            "expected": 2,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 15,
+            "question": "What are the RAM, storage, battery capacity, and price of TechMart Smart X?",
+            "rewritten_query": "what are the ram, storage, battery capacity, and price of techmart smart x?",
+            "expected_chunk_ids": [
+                "product_PHONE-001"
+            ],
+            "retrieved_chunk_ids": [
+                "product_PHONE-001",
+                "techmart_customer_guide_chunk_002",
+                "smartphone_buying_guide_chunk_006",
+                "techmart_customer_guide_chunk_001",
+                "techmart_customer_guide_chunk_003"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "product_PHONE-001",
+                    "rerank_score": 0.9983567595481873
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_002",
+                    "rerank_score": 0.998274564743042
+                },
+                {
+                    "chunk_id": "smartphone_buying_guide_chunk_006",
+                    "rerank_score": 0.9933071732521057
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_001",
+                    "rerank_score": 0.9772427678108215
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_003",
+                    "rerank_score": 0.916412353515625
+                }
+            ],
+            "found_chunk_ids": [
+                "product_PHONE-001"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 17,
+            "question": "Does TechMart guarantee delivery within exactly 24 hours?",
+            "rewritten_query": "does techmart guarantee delivery within exactly 24 hours?",
+            "expected_chunk_ids": [
+                "shipping_policy_chunk_003"
+            ],
+            "retrieved_chunk_ids": [
+                "shipping_policy_chunk_003",
+                "techmart_customer_guide_chunk_003",
+                "shipping_policy_chunk_000",
+                "techmart_customer_guide_chunk_004",
+                "shipping_policy_chunk_002"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "shipping_policy_chunk_003",
+                    "rerank_score": 0.9650367498397827
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_003",
+                    "rerank_score": 0.941175639629364
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_000",
+                    "rerank_score": 0.9400802850723267
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_004",
+                    "rerank_score": 0.9363964200019836
+                },
+                {
+                    "chunk_id": "shipping_policy_chunk_002",
+                    "rerank_score": 0.9279433488845825
+                }
+            ],
+            "found_chunk_ids": [
+                "shipping_policy_chunk_003"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        },
+        {
+            "id": 19,
+            "question": "Does TechMart offer a lifetime warranty on its laptops?",
+            "rewritten_query": "does techmart offer a lifetime warranty on its laptops?",
+            "expected_chunk_ids": [
+                "warranty_policy_chunk_000"
+            ],
+            "retrieved_chunk_ids": [
+                "warranty_policy_chunk_000",
+                "techmart_customer_guide_chunk_005",
+                "laptop_troubleshooting_guide_chunk_014",
+                "laptop_troubleshooting_guide_chunk_013",
+                "warranty_policy_chunk_003"
+            ],
+            "reranked_results": [
+                {
+                    "chunk_id": "warranty_policy_chunk_000",
+                    "rerank_score": 0.9949389696121216
+                },
+                {
+                    "chunk_id": "techmart_customer_guide_chunk_005",
+                    "rerank_score": 0.9115073084831238
+                },
+                {
+                    "chunk_id": "laptop_troubleshooting_guide_chunk_014",
+                    "rerank_score": 0.5116795301437378
+                },
+                {
+                    "chunk_id": "laptop_troubleshooting_guide_chunk_013",
+                    "rerank_score": 0.4074247479438782
+                },
+                {
+                    "chunk_id": "warranty_policy_chunk_003",
+                    "rerank_score": 0.34476810693740845
+                }
+            ],
+            "found_chunk_ids": [
+                "warranty_policy_chunk_000"
+            ],
+            "missed_chunk_ids": [],
+            "hits": 1,
+            "expected": 1,
+            "recall_at_5": 1.0
+        }
+    ],
+    "refusal_question_ids_excluded": [
+        16,
+        18,
+        20
+    ]
+}
