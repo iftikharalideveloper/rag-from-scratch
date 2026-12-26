@@ -8,9 +8,9 @@ TechMart RAG answers questions about products, policies, buying guides, troubles
 
 ## Evaluation Results
 
-### Retrieval Evaluation
+### Final System Retrieval Evaluation
 
-Evaluated against a frozen, human-written dataset of 20 questions.
+The final retrieval pipeline was evaluated against a frozen, human-written dataset of 20 questions.
 
 | Metric | Result |
 |---|---:|
@@ -58,6 +58,123 @@ This estimate assumes all input tokens are billed at the standard uncached input
 **Estimated average cost per question:** approximately $0.000943 USD.
 
 Pricing reference: https://cloud.google.com/model-garden/pricing
+
+---
+
+## Assignment 6 — Retrieval Evaluation
+
+Assignment 6 evaluated retrieval performance by comparing different retrieval configurations against the same frozen golden dataset.
+
+The evaluation was conducted on the TechMart corpus using 20 human-written questions, including answerable questions and must-refuse questions.
+
+### Evaluation Dataset
+
+| Metric | Result |
+|---|---:|
+| Golden questions | 20 |
+| Direct questions | 6 |
+| Paraphrase questions | 5 |
+| Exact-term questions | 3 |
+| Multi-part questions | 3 |
+| Must-refuse questions | 3 |
+| Answerable questions included in Recall@5 | 17 |
+| Expected relevant chunk instances | 24 |
+| Corpus chunks | 102 |
+| Retrieval cutoff (k) | 5 |
+
+Must-refuse questions have no expected relevant chunks and are excluded from Recall@5.
+
+### V0 vs V1 vs V2 Results
+
+| Run | Retrieval configuration | Micro Recall@5 | Macro Recall@5 |
+|---|---|---:|---:|
+| V0 | Vector-only baseline | 91.67% (22/24) | 94.12% |
+| V1 | BM25 + Vector + RRF | 79.17% (19/24) | 82.35% |
+| V2 | Full retrieval pipeline | 100% (24/24) | 100% |
+
+### Retrieval Score Comparison
+
+```mermaid
+xychart-beta
+    title "Recall@5 — Micro Comparison"
+    x-axis ["V0 Vector", "V1 Hybrid", "V2 Full"]
+    y-axis "Recall (%)" 0 --> 100
+    bar [91.67, 79.17, 100]
+```
+
+### What Changed Between Runs?
+
+**V0 — Baseline**
+
+The original Assignment 5 vector-only retriever was used as the baseline without changing its retrieval configuration.
+
+**V1 — Hybrid Retrieval**
+
+BM25 keyword retrieval was added alongside vector retrieval. Reciprocal Rank Fusion (RRF) combined the two ranked result lists.
+
+V1 achieved lower Recall@5 than V0 on this particular evaluation dataset:
+
+- V0: 22 of 24 expected relevant chunks retrieved.
+- V1: 19 of 24 expected relevant chunks retrieved.
+
+This demonstrates that adding hybrid retrieval does not automatically improve retrieval performance. The result depends on the dataset, ranking behavior, and retrieval configuration.
+
+**V2 — Full Retrieval Pipeline**
+
+V2 included additional retrieval improvements:
+
+- Query rewriting.
+- BM25 and vector retrieval.
+- Reciprocal Rank Fusion.
+- Neighbor-context expansion.
+- CrossEncoder reranking.
+
+V2 retrieved all 24 expected relevant chunk instances within the top five results.
+
+Its 100% Recall@5 is an observed result on this frozen evaluation dataset, not a guarantee of general retrieval performance.
+
+**Evaluation limitation:** V2 introduced multiple improvements together. Therefore, this comparison does not isolate the individual contribution of query rewriting, neighbor expansion, or CrossEncoder reranking.
+
+### Evaluation Method
+
+Recall@5 measures the proportion of expected relevant chunks retrieved within the top five results.
+
+\[
+Recall@5 = \frac{\text{Relevant chunks retrieved in top 5}}{\text{Total expected relevant chunks}}
+\]
+
+The same golden dataset and retrieval cutoff were used for all runs.
+
+The V0 and V1 comparison provides the required baseline-versus-change evaluation. V2 is an additional experiment evaluating the final retrieval pipeline.
+
+### Assignment 6 Deliverables
+
+The evaluation work is maintained in the same GitHub repository:
+
+| Deliverable | File |
+|---|---|
+| Golden evaluation dataset | `golden.json` |
+| V0 evaluation | `scripts/evaluate_v0.py` |
+| V1 evaluation | `scripts/evaluate_v1.py` |
+| V2 evaluation | `scripts/evaluate_v2.py` |
+| V0 results | `reports/assignment-6/v0-baseline.json` |
+| V1 results | `reports/assignment-6/v1-hybrid.json` |
+| V2 results | `reports/assignment-6/v2-reranking.json` |
+| Assignment 6 report | `docs/assignment-6-report.md` |
+
+The evaluation deliverables were committed and pushed to GitHub.
+
+**Commit:** `be9c615` — `Complete Assignment 6 retrieval evaluation`
+
+### Evaluation Scope and Limitations
+
+- Recall@5 measures retrieval coverage, not answer correctness or faithfulness.
+- Must-refuse questions are evaluated separately rather than included in retrieval recall.
+- The 100% V2 result applies to the 17 answerable questions in this frozen dataset.
+- A larger and more diverse dataset would be needed to assess generalization.
+- The V2 comparison does not establish the causal contribution of any single added component.
+
+---
 
 ## Architecture
 
@@ -214,7 +331,19 @@ RAG-from-Scratch/
 │   ├── evaluate.py
 │   ├── evaluate_generation.py
 │   ├── evaluate_neighbor_context.py
+│   ├── evaluate_v0.py
+│   ├── evaluate_v1.py
+│   ├── evaluate_v2.py
 │   └── verify_corpus_ingestion.py
+│
+├── reports/
+│   └── assignment-6/
+│       ├── v0-baseline.json
+│       ├── v1-hybrid.json
+│       └── v2-reranking.json
+│
+├── docs/
+│   └── assignment-6-report.md
 │
 ├── tests/
 │
@@ -325,6 +454,16 @@ uv run python scripts/evaluate_generation.py
 ```
 
 **Note:** Generation evaluation makes Gemini API requests. It may incur API usage and cost. Existing evaluation results are recorded separately; rerun only when you intentionally want to evaluate again.
+
+### 7. Run Assignment 6 Retrieval Evaluations
+
+```powershell
+uv run python scripts/evaluate_v0.py
+uv run python scripts/evaluate_v1.py
+uv run python scripts/evaluate_v2.py
+```
+
+These scripts reproduce the three recorded retrieval configurations. Results may vary if the corpus, golden dataset, model configuration, or retrieval implementation changes.
 
 ---
 
