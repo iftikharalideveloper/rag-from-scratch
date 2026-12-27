@@ -2,15 +2,17 @@
 
 A document-grounded Retrieval-Augmented Generation (RAG) system for **TechMart**, a fictional Pakistani electronics e-commerce store.
 
-TechMart RAG answers questions about products, policies, buying guides, troubleshooting, and customer documentation using a custom retrieval pipeline. It combines keyword and semantic retrieval, Reciprocal Rank Fusion (RRF), CrossEncoder reranking, and structured Gemini responses with citation validation.
+TechMart RAG answers questions about products, policies, buying guides, troubleshooting, and customer documentation using a custom retrieval pipeline. It combines keyword and semantic retrieval, Reciprocal Rank Fusion (RRF), neighbor-context expansion, CrossEncoder reranking, and structured Gemini responses with citation validation.
 
 **Demo:** [Add project demo video link here]
+
+---
 
 ## Evaluation Results
 
 ### Final System Retrieval Evaluation
 
-The final retrieval pipeline was evaluated against a frozen, human-written dataset of 20 questions.
+The final retrieval pipeline (V2) was evaluated against a frozen, human-written dataset of 20 questions.
 
 | Metric | Result |
 |---|---:|
@@ -63,7 +65,7 @@ Pricing reference: https://cloud.google.com/model-garden/pricing
 
 ## Assignment 6 — Retrieval Evaluation
 
-Assignment 6 evaluated retrieval performance by comparing different retrieval configurations against the same frozen golden dataset.
+Assignment 6 evaluated retrieval performance by comparing three retrieval configurations against the same frozen golden dataset.
 
 The evaluation was conducted on the TechMart corpus using 20 human-written questions, including answerable questions and must-refuse questions.
 
@@ -108,20 +110,29 @@ xychart-beta
 
 The original Assignment 5 vector-only retriever was used as the baseline without changing its retrieval configuration.
 
+- Vector-only retrieval.
+- 22 of 24 expected relevant chunks retrieved.
+- Micro Recall@5: 91.67%.
+- Macro Recall@5: 94.12%.
+
 **V1 — Hybrid Retrieval**
 
 BM25 keyword retrieval was added alongside vector retrieval. Reciprocal Rank Fusion (RRF) combined the two ranked result lists.
 
-V1 achieved lower Recall@5 than V0 on this particular evaluation dataset:
+- BM25 keyword retrieval.
+- Vector semantic retrieval.
+- Reciprocal Rank Fusion (RRF).
+- 19 of 24 expected relevant chunks retrieved.
+- Micro Recall@5: 79.17%.
+- Macro Recall@5: 82.35%.
 
-- V0: 22 of 24 expected relevant chunks retrieved.
-- V1: 19 of 24 expected relevant chunks retrieved.
+V1 achieved lower Recall@5 than V0 on this particular evaluation dataset.
 
 This demonstrates that adding hybrid retrieval does not automatically improve retrieval performance. The result depends on the dataset, ranking behavior, and retrieval configuration.
 
 **V2 — Full Retrieval Pipeline**
 
-V2 included additional retrieval improvements:
+V2 included the complete retrieval pipeline with additional retrieval improvements:
 
 - Query rewriting.
 - BM25 and vector retrieval.
@@ -130,6 +141,9 @@ V2 included additional retrieval improvements:
 - CrossEncoder reranking.
 
 V2 retrieved all 24 expected relevant chunk instances within the top five results.
+
+- Micro Recall@5: 100%.
+- Macro Recall@5: 100%.
 
 Its 100% Recall@5 is an observed result on this frozen evaluation dataset, not a guarantee of general retrieval performance.
 
@@ -140,16 +154,18 @@ Its 100% Recall@5 is an observed result on this frozen evaluation dataset, not a
 Recall@5 measures the proportion of expected relevant chunks retrieved within the top five results.
 
 \[
-Recall@5 = \frac{\text{Relevant chunks retrieved in top 5}}{\text{Total expected relevant chunks}}
+Recall@5 =
+\frac{\text{Relevant chunks retrieved in top 5}}
+{\text{Total expected relevant chunks}}
 \]
 
 The same golden dataset and retrieval cutoff were used for all runs.
 
-The V0 and V1 comparison provides the required baseline-versus-change evaluation. V2 is an additional experiment evaluating the final retrieval pipeline.
+The V0 and V1 comparison provides the baseline-versus-change evaluation. V2 is an additional experiment evaluating the final retrieval pipeline.
 
 ### Assignment 6 Deliverables
 
-The evaluation work is maintained in the same GitHub repository:
+The evaluation work is maintained in the same GitHub repository.
 
 | Deliverable | File |
 |---|---|
@@ -180,47 +196,69 @@ The evaluation deliverables were committed and pushed to GitHub.
 
 ### Retrieval and Generation Pipeline
 
+The online query pipeline rewrites the user's query, retrieves candidate chunks through keyword and semantic search, combines their rankings, expands neighboring context, and reranks candidates before generation.
+
 ```mermaid
 flowchart TD
     A[User Query] --> B[Query Rewriting]
-    B --> C1[BM25 Retrieval]
-    B --> C2[Vector Retrieval]
-    C1 --> D[Reciprocal Rank Fusion]
-    C2 --> D
-    D --> E{Optional Metadata Filters}
-    E --> F[CrossEncoder Reranking]
-    F --> G[Top-K Context Chunks]
-    G --> H[Gemini Structured Generation]
-    H --> I[Pydantic Response Validation]
-    I --> J[Citation Validation]
-    J --> K[CLI Answer or Refusal]
+
+    B --> C[BM25 Keyword Retrieval]
+    B --> D[Vector Semantic Retrieval]
+
+    C --> E[Reciprocal Rank Fusion]
+    D --> E
+
+    E --> F[Optional Metadata Filtering]
+    F --> G[Neighbor Context Expansion]
+    G --> H[CrossEncoder Reranking]
+    H --> I[Top-K Context Chunks]
+
+    I --> J[Gemini Structured Generation]
+    J --> K[Pydantic Response Validation]
+    K --> L[Citation Validation]
+    L --> M[CLI Answer or Refusal]
 ```
 
 ### Ingestion Pipeline
 
+The ingestion pipeline processes different source formats, extracts their content, creates metadata-aware chunks, and prepares the keyword and vector indexes.
+
 ```mermaid
 flowchart TD
-    A[Source Files] --> B1[Markdown and Text]
-    A --> B2[Digital PDF]
-    A --> B3[Scanned PDF]
-    A --> B4[Product JSON]
+    A[Source Files] --> B[Source Type Detection]
 
-    B1 --> C[Load and Extract]
-    B2 --> C
-    B3 --> D[OCR Fallback]
-    D --> C
+    B --> C[Markdown and Text]
+    B --> D[Digital PDF]
+    B --> E[Scanned PDF]
+    B --> F[Product JSON]
 
-    B4 --> E[Product Validation and Transformation]
+    C --> G[Load and Extract]
+    D --> G
 
-    C --> F[Metadata-Aware Chunking]
-    E --> F
+    E --> H[OCR Fallback]
+    H --> G
 
-    F --> G[102 Corpus Chunks]
+    F --> I[Product Validation and Transformation]
 
-    G --> H1[BM25 Keyword Index]
-    G --> H2[Local Embedding Model]
-    H2 --> H3[Vector Search Index]
+    G --> J[Metadata-Aware Chunking]
+    I --> J
+
+    J --> K[102 Corpus Chunks]
+
+    K --> L[BM25 Keyword Index]
+    K --> M[Local Embedding Model]
+
+    M --> N[Vector Search Index]
 ```
+
+### Architecture Overview
+
+The project has two main stages:
+
+- **Ingestion stage:** Source documents and product data are processed into metadata-aware chunks. These chunks are used to build the BM25 keyword index and vector search index.
+- **Query stage:** User queries pass through rewriting, hybrid retrieval, ranking, neighbor-context expansion, and reranking. The selected context is passed to Gemini for structured, citation-validated generation.
+
+---
 
 ## Project Features
 
@@ -233,6 +271,7 @@ flowchart TD
 - Vector similarity search using NumPy.
 - Hybrid retrieval using Reciprocal Rank Fusion.
 - Optional metadata filtering.
+- Neighbor-context expansion.
 - CrossEncoder reranking.
 - Deterministic query rewriting for selected terminology.
 - Structured Gemini responses validated with Pydantic.
@@ -240,6 +279,7 @@ flowchart TD
 - Explicit refusal when the available context does not support an answer.
 - Interactive command-line interface.
 - Frozen golden evaluation dataset and Recall@5 evaluation scripts.
+- Retrieval and generation evaluation reports.
 
 ## Corpus
 
@@ -263,7 +303,11 @@ The project uses a 700-character chunk size and 100-character overlap. These set
 
 BM25 helps retrieve exact terms, identifiers, and product-related keywords. Vector retrieval helps find semantically related content even when the query uses different wording.
 
-Reciprocal Rank Fusion combines both ranked result lists before reranking.
+Reciprocal Rank Fusion combines both ranked result lists before further retrieval processing and reranking.
+
+### Neighbor-Context Expansion
+
+Neighbor-context expansion adds relevant surrounding chunks to improve the availability of context when information spans multiple adjacent chunks.
 
 ### Local Embeddings and Reranking
 
@@ -282,6 +326,8 @@ When the context does not contain the requested information, the system should r
 ### Evaluation Discipline
 
 The golden dataset is frozen and committed as `golden.json`. Retrieval evaluation excludes must-refuse questions from Recall@5 and evaluates refusal behavior separately.
+
+---
 
 ## Technology Stack
 
@@ -386,12 +432,15 @@ uv run python -m pytest
 
 ## Future Improvements
 
-- Evaluate neighbor-context retrieval against the baseline.
+- Evaluate the individual contribution of query rewriting, neighbor-context expansion, and CrossEncoder reranking through controlled ablation experiments.
 - Improve semantic citation-support evaluation.
 - Benchmark chunk sizes, overlap, and retrieval parameters.
 - Add a web interface or API layer.
 - Expand the golden dataset with more difficult multi-part and exact-term questions.
 - Evaluate OCR quality on additional scanned documents.
+- Test retrieval performance on a larger and more diverse document collection.
+
+---
 
 ## Setup and Usage
 
@@ -474,3 +523,5 @@ These scripts reproduce the three recorded retrieval configurations. Results may
 GitHub: https://github.com/iftikharalideveloper
 
 Project repository: https://github.com/iftikharalideveloper/rag-from-scratch
+
+Email: iftikharali.developer@gmail.com
