@@ -4,7 +4,7 @@ A document-grounded Retrieval-Augmented Generation (RAG) system for **TechMart**
 
 TechMart RAG answers questions about products, policies, buying guides, troubleshooting, and customer documentation using a custom retrieval pipeline. It combines keyword and semantic retrieval, Reciprocal Rank Fusion (RRF), neighbor-context expansion, CrossEncoder reranking, and structured Gemini responses with citation validation.
 
-**Demo:** [https://drive.google.com/file/d/1dsZn_PkI41Y3G2YrfNZiQHuuG2tawe_X/view?usp=sharing]
+**Demo:** [https://drive.google.com/file/d/1j-S_LdL97ryM28tYtEV3F1rVsPNGnOBA/view?usp=sharing]
 
 ---
 
@@ -520,7 +520,7 @@ These scripts reproduce the three recorded retrieval configurations. Results may
 
 **Iftikhar Ali**
 
-**Demo:** [https://drive.google.com/file/d/1dsZn_PkI41Y3G2YrfNZiQHuuG2tawe_X/view?usp=sharing]
+**Demo:** [https://drive.google.com/file/d/1j-S_LdL97ryM28tYtEV3F1rVsPNGnOBA/view?usp=sharing]
 
 GitHub: https://github.com/iftikharalideveloper
 
