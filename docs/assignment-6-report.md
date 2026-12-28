@@ -353,20 +353,14 @@ Each report preserves per-question retrieval results and evaluation metrics.
 
 ## 11. Final Assignment Checklist
 
-- [x] Establish V0 vector-only baseline.
-- [x] Evaluate V0 using the golden dataset.
-- [x] Save V0 evidence.
-- [x] Evaluate V1 hybrid retrieval.
-- [x] Save V1 evidence.
-- [x] Evaluate V2 full retrieval pipeline.
-- [x] Save V2 evidence.
-- [x] Verify V2 metrics independently.
-- [x] Compare V0, V1, and V2.
-- [x] Document experimental findings and limitations.
-- [ ] Add this report to the repository.
-- [ ] Verify Git status and commit documentation.
-- [ ] Verify GitHub evidence and final submission requirements.
-
----
-
-**Report status:** Prepared from the recorded evaluation outputs. Repository commit and submission verification are pending.
+- [Done] Establish V0 vector-only baseline.
+- [Done] Evaluate V0 using the golden dataset.
+- [Done] Save V0 evidence.
+- [Done] Evaluate V1 hybrid retrieval.
+- [Done] Document experimental findings and limitations.
+- [Done] Save V1 evidence.
+- [Done] Evaluate V2 full retrieval pipeline.
+- [Done] Save V2 evidence.
+- [Done] Verify V2 metrics independently.
+- [Done] Compare V0, V1, and V2.
+- [Done ] The reports were pushed to the Github repository.
